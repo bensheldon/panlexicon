@@ -25,7 +25,7 @@ RSpec.configure do |config|
   config.infer_spec_type_from_file_location!
   config.filter_rails_from_backtrace!
 
-  config.before(:each, type: :system) { driven_by :cuprite, options: CUPRITE_OPTIONS }
+  config.before(:each, type: :system) { driven_by :cuprite, options: CUPRITE_OPTIONS.dup }
   config.define_derived_metadata(file_path: %r{/spec/build/}) { |metadata| metadata[:type] = :feature }
 
   config.include ViewComponent::TestHelpers, type: :component
