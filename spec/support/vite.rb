@@ -5,7 +5,7 @@
 # test. https://mattbrictson.com/blog/faster-vite-test-without-autobuild
 RSpec.configure do |config|
   config.before(:suite) do
-    File.open(Rails.root.join("tmp/vite-build.lock"), File::RDWR | File::CREAT) do |lock|
+    Rails.root.join("tmp/vite-build.lock").open(File::RDWR | File::CREAT) do |lock|
       lock.flock(File::LOCK_EX)
       ViteRuby.commands.build || raise("Vite build failed")
     end

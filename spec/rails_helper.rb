@@ -11,7 +11,7 @@ Rails.root.glob("spec/support/**/*.rb").each { |file| require file }
 
 Capybara.register_driver(:cuprite) do |app|
   Capybara::Cuprite::Driver.new(app, window_size: [1200, 800], js_errors: true, process_timeout: 30,
-                                           inspector: ENV.fetch("INSPECTOR", nil))
+                                     inspector: ENV.fetch("INSPECTOR", nil))
 end
 
 RSpec.configure do |config|
