@@ -1,28 +1,10 @@
-function bucketSort(numBuckets, arr, func) {
-  func = func || (val => val);
-
-  const arrVals = arr.map(func);
-
-  const result = [];
-  const minVal = Math.min(...arrVals);
-  const maxVal = Math.max(...arrVals);
-  const range = maxVal - minVal;
-  const bucketSize = range / numBuckets;
-
-  for (let i = 0; i < numBuckets; i++) {
-    const bucketMin = minVal + i * bucketSize;
-    const bucketMax = (i + 1) == numBuckets ? maxVal : bucketMin + bucketSize;
-    let bucket = [];
-
-    bucket = arr.filter(function(val) {
-      const calcVal = func(val);
-      return calcVal >= bucketMin && (bucketMax === maxVal ? calcVal <= bucketMax : calcVal < bucketMax);
-    });
-
-    result.push(bucket);
-  }
-
-  return result;
+// Client-side search for /?q= queries. Queries for a single word that has a
+// pre-rendered page redirect there (checked against word_pages.json); everything else is rendered here using
+// the same Panlexicon core that renders the static word pages.
+function fetchJson(path) {
+  return fetch(window.jekyllSiteBaseUrl + path).then(function (response) {
+    return response.json();
+  });
 }
 
 function setMeta(selector, attr, value) {
@@ -32,20 +14,11 @@ function setMeta(selector, attr, value) {
   }
 }
 
-function updateSeoForQuery(searchQuery, relatedNames) {
-  const terms = searchQuery.split(',').map(function (word) {
-    return word.trim();
-  }).filter(Boolean).join(', ');
-  if (terms.length == 0) {
-    return;
-  }
-
-  const title = `${terms}: synonyms and related words | Panlexicon`;
-  let description = `Synonyms and related words for "${terms}", shown as a visual word cloud.`;
-  if (relatedNames && relatedNames.length > 0) {
-    description = `Synonyms and related words for "${terms}": ${relatedNames.join(', ')}, and more, shown as a visual word cloud.`;
-  }
-  const url = `${window.location.origin}${window.jekyllSiteBaseUrl}/?q=${encodeURIComponent(terms)}`;
+function updateSeo(index, searchResult) {
+  const baseUrl = window.jekyllSiteBaseUrl;
+  const title = `${Panlexicon.pageTitle(searchResult.searchWords)} | Panlexicon`;
+  const description = Panlexicon.pageDescription(searchResult);
+  const url = window.location.origin + Panlexicon.queryUrl(index, searchResult.searchWords, baseUrl);
 
   document.title = title;
   setMeta('meta[name="description"]', 'content', description);
@@ -55,168 +28,79 @@ function updateSeoForQuery(searchQuery, relatedNames) {
   setMeta('link[rel="canonical"]', 'href', url);
 }
 
-window.addEventListener('load', function (event) {
-  const urlParams = new URLSearchParams(window.location.search);
-  const hasSearch = urlParams.has("q");
-  if (!hasSearch) {
-    return
+// Clicking a word in the cloud refines the current search: a searched
+// (active) word is removed, any other word is added. The link's href (the
+// word's own page) is still used for crawlers, new tabs and modified clicks.
+document.addEventListener('click', function (event) {
+  const link = event.target.closest('ul.search-results a');
+  if (!link || event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+    return;
   }
 
-  const searchQuery = urlParams.get("q");
+  const cloud = link.closest('ul.search-results');
+  const searched = Array.from(cloud.querySelectorAll('a.active')).map(function (a) {
+    return a.textContent;
+  });
+  // The homepage cloud has no searched words; plain navigation is right there.
+  if (searched.length === 0) {
+    return;
+  }
+
+  const name = link.textContent;
+  const names = link.classList.contains('active')
+    ? searched.filter(function (n) { return n !== name; })
+    : searched.concat([name]);
+
+  event.preventDefault();
+  if (names.length === 0) {
+    window.location.href = `${window.jekyllSiteBaseUrl}/`;
+  } else {
+    const query = names.map(function (n) {
+      return encodeURIComponent(n).replace(/%20/g, '+');
+    }).join(',');
+    window.location.href = `${window.jekyllSiteBaseUrl}/?q=${query}`;
+  }
+});
+
+window.addEventListener('load', function () {
+  const urlParams = new URLSearchParams(window.location.search);
+  if (!urlParams.has('q')) {
+    return;
+  }
+
+  const baseUrl = window.jekyllSiteBaseUrl;
+  const names = Panlexicon.parseQuery(urlParams.get('q'));
   const resultsEl = document.getElementById('search-results');
   const searchInput = document.getElementById('search');
 
-  if (!hasSearch || searchQuery.length == 0) {
-    if (resultsEl) {
-      resultsEl.innerHTML = '<p>No search term provided.</p>';
-    }
-    return
+  searchInput.value = names.join(', ');
+
+  if (names.length === 0) {
+    resultsEl.innerHTML = Panlexicon.renderResults({ error: 'empty' });
+    return;
   }
 
-  searchInput.value = searchQuery;
-  updateSeoForQuery(searchQuery);
+  resultsEl.innerHTML = '<p>Loading...</p>';
 
-  resultsEl.innerHTML = "<p>Loading...</p>";
-
-  // Split and strip the words
-  let searchNames = searchQuery.split(',').map(function (word) {
-    return word.trim();
-  });
-
-  let wordsData = null;
-  let groupsData = null;
-
-  Promise.all([
-    fetch(window.jekyllSiteBaseUrl + '/words.json').then(function (response) {
-      return response.json();
-    }).then(function (wordsJson) {
-      wordsData = wordsJson;
-    }),
-    fetch(window.jekyllSiteBaseUrl + '/groups.json').then(function (response) {
-      return response.json();
-    }).then(function (groupsJson) {
-      groupsData = groupsJson;
-    })
-  ]).then(() => {
-    searchWords = searchNames.map(function (searchName) {
-      return wordsData.find(function (wordData) {
-        return wordData.name.toLowerCase() === searchName.toLowerCase();
-      })
-    });
-
-    notfoundIndexes = Array.from(searchWords, (_, i) => i).filter(i => searchWords[i] === undefined);
-    if (notfoundIndexes.length > 0) {
-      // TODO: show which words were not found
-      resultsEl.innerHTML = "<p>One or more search terms not found.</p>";
+  // word_pages.json lists the slugs with a static page, so single-word
+  // searches can redirect without downloading the thesaurus data.
+  const pageCheck = names.length === 1 ? fetchJson('/word_pages.json') : Promise.resolve([]);
+  pageCheck.then(function (pageSlugs) {
+    const slug = Panlexicon.slugify(names[0]);
+    if (names.length === 1 && pageSlugs.includes(slug)) {
+      window.location.replace(`${baseUrl}/words/${slug}/`);
       return;
     }
-
-    // filter groupsData for groups that contain all searchWords
-    let searchGroups = groupsData.filter(function (groupData) {
-      return searchWords.every(function (searchWord) {
-        return groupData.word_ids.includes(searchWord.id);
-      });
-    });
-
-    if(searchGroups.length == 0) {
-      resultsEl.innerHTML = "<p>No shared meaning found.</p>";
-      return;
-    }
-
-    // Flatten the searchGroups and count the number of times the word appears across all groups
-    const searchWordIdCounts = searchGroups.flatMap(function (groupData) {
-      return groupData.word_ids;
-    }).reduce(function (wordCounts, wordId) {
-      wordCounts[wordId] = (wordCounts[wordId] || 0) + 1;
-      return wordCounts;
-    }, {})
-
-    const searchWordResults = Object.entries(searchWordIdCounts).sort(function ([wordIdA, wordCountA], [wordIdB, wordCountB]) {
-      return wordCountB - wordCountA;
-    }).slice(0, 100).map(function ([wordId, wordCount]) {
-      wordId = Number(wordId);
-
-      return {
-        id: wordId,
-        count: wordCount,
-        name: wordsData.find(function (wordData) {
-          return wordData.id === wordId;
-        }).name
-      };
-    });
-
-    // Ensure searchWords are included in the results
-    searchWords.forEach(function (searchWord) {
-      const inResults = searchWordResults.find(function (searchWordResult) {
-        return searchWordResult.id === searchWord.id;
-      });
-
-      if (inResults) {
-        inResults.searchWord = true;
-      } else {
-        searchWordResults.push({
-          id: searchWord.id,
-          count: searchGroups.length,
-          name: searchWord.name,
-          searchWord: true
-        })
-      }
-    });
-
-    bucketSort(6, searchWordResults, function (result) {
-      return result.count;
-    }).forEach(function (bucket, index) {
-      bucket.forEach(function (word) {
-        word.weight = index + 1;
-      })
-    });
-
-    searchWordResults.sort(function (a, b) {
-      // sort alphabetically
-      return a.name.localeCompare(b.name);
-    });
-
-    searchWordResults.forEach(function (word) {
-      let query = "";
-
-      if (word.searchWord) {
-        // omit a searched word from the query
-        query = searchWords.filter(function (searchWord) {
-          return searchWord.id != word.id;
-        }).map(function (searchWord) {
-          return searchWord.name;
-        }).join(', ');
-      } else {
-        // add the word to the query
-        query = ([].concat(searchWords, word)).map(function (word) {
-          return word.name;
-        }).join(', ');
-      }
-
-      word.link = `${window.jekyllSiteBaseUrl}/?q=${encodeURIComponent(query)}`;
-    });
-
-    const output = `
-      <ul class="search-results">
-        ${searchWordResults.map(function (result) {
-          return `
-            <li class="word weight-${result.weight}" data-count="${result.count}">
-              <a href="${result.link}" ${result.searchWord ? 'class="active"' : ''}>${result.name}</a>
-            </li>
-          `
-        }).join('')}
-      </ul>
-      `
-
-    resultsEl.innerHTML = output;
-
-    const relatedNames = searchWordResults.filter(function (word) {
-      return !word.searchWord;
-    }).sort(function (a, b) {
-      return b.count - a.count;
-    }).slice(0, 8).map(function (word) {
-      return word.name;
-    });
-    updateSeoForQuery(searchQuery, relatedNames);
+    return Promise.all([fetchJson('/words.json'), fetchJson('/groups.json')]).then(render);
   });
+
+  function render([wordsData, groupsData]) {
+    const index = Panlexicon.buildIndex(wordsData, groupsData, window.panlexiconWordPagesMinGroups);
+    const searchResult = Panlexicon.search(index, names, baseUrl);
+    resultsEl.innerHTML = Panlexicon.renderResults(searchResult);
+    if (!searchResult.error) {
+      updateSeo(index, searchResult);
+    }
+  }
 });

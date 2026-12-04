@@ -36,3 +36,8 @@ exclude:
   - vendor/cache/
   - vendor/gems/
   - vendor/ruby/
+
+# Only words appearing in at least this many thesaurus groups get a static
+# /words/<slug>/ page (see _plugins/word_pages.rb). Every word is still
+# searchable. This keeps the built site under GitHub Pages' 1 GB limit.
+word_pages_min_groups: 10
