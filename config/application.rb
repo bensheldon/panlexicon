@@ -23,7 +23,7 @@ module Panlexicon
                                 "scannable word cloud. Combine words to narrow in on exactly the word you want."
 
     # Only words appearing in at least this many thesaurus groups get a static
-    # /words/<slug>/ page (see WordPages). Every word is still searchable.
+    # /words/<slug>/ page (see Thesaurus). Every word is still searchable.
     # This keeps the built site under GitHub Pages' 1 GB limit.
     config.x.word_pages_min_groups = 10
   end

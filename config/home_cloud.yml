@@ -1,102 +1,102 @@
 # The decorative word cloud on the homepage. weight 0 is the Panlexicon logo word.
-- { name: "amplification", slug: amplification, weight: 1 }
-- { name: "argot", slug: argot, weight: 1 }
-- { name: "atlas", slug: atlas, weight: 1 }
-- { name: "bilingual text", slug: bilingual-text, weight: 1 }
-- { name: "biographical dictionary", slug: biographical-dictionary, weight: 4 }
-- { name: "calendar", slug: calendar, weight: 1 }
-- { name: "cant", slug: cant, weight: 2 }
-- { name: "casebook", slug: casebook, weight: 1 }
-- { name: "catalog", slug: catalog, weight: 1 }
-- { name: "catalogue raisonne", slug: catalogue-raisonne, weight: 1 }
-- { name: "chemical dictionary", slug: chemical-dictionary, weight: 4 }
-- { name: "choice of words", slug: choice-of-words, weight: 1 }
-- { name: "city directory", slug: city-directory, weight: 1 }
-- { name: "class", slug: class, weight: 1 }
-- { name: "classified catalog", slug: classified-catalog, weight: 1 }
-- { name: "clavis", slug: clavis, weight: 1 }
-- { name: "composition", slug: composition, weight: 2 }
-- { name: "concordance", slug: concordance, weight: 1 }
-- { name: "crib", slug: crib, weight: 1 }
-- { name: "cyclopedia", slug: cyclopedia, weight: 1 }
-- { name: "decipherment", slug: decipherment, weight: 1 }
-- { name: "decoding", slug: decoding, weight: 1 }
-- { name: "desk dictionary", slug: desk-dictionary, weight: 4 }
-- { name: "device", slug: device, weight: 1 }
-- { name: "dialect", slug: dialect, weight: 1 }
-- { name: "dialect dictionary", slug: dialect-dictionary, weight: 4 }
-- { name: "diatesseron", slug: diatesseron, weight: 1 }
-- { name: "diction", slug: diction, weight: 1 }
-- { name: "dictionary", slug: dictionary, weight: 4 }
-- { name: "dictionary catalog", slug: dictionary-catalog, weight: 1 }
-- { name: "dictionary of quotations", slug: dictionary-of-quotations, weight: 4 }
-- { name: "directory", slug: directory, weight: 1 }
-- { name: "electronics dictionary", slug: electronics-dictionary, weight: 4 }
-- { name: "encyclopedia", slug: encyclopedia, weight: 1 }
-- { name: "etymological dictionary", slug: etymological-dictionary, weight: 4 }
-- { name: "expression", slug: expression, weight: 1 }
-- { name: "faithful translation", slug: faithful-translation, weight: 1 }
-- { name: "foreign-language dictionary", slug: foreign-language-dictionary, weight: 4 }
-- { name: "formulation", slug: formulation, weight: 1 }
-- { name: "free translation", slug: free-translation, weight: 1 }
-- { name: "gazetteer", slug: gazetteer, weight: 5 }
-- { name: "general dictionary", slug: general-dictionary, weight: 4 }
-- { name: "geological dictionary", slug: geological-dictionary, weight: 4 }
-- { name: "gibberish", slug: gibberish, weight: 1 }
-- { name: "gloss", slug: gloss, weight: 4 }
-- { name: "glossary", slug: glossary, weight: 4 }
-- { name: "gobbledygook", slug: gobbledygook, weight: 1 }
-- { name: "gradus", slug: gradus, weight: 4 }
-- { name: "grammar", slug: grammar, weight: 1 }
-- { name: "harmony", slug: harmony, weight: 1 }
-- { name: "idiom", slug: idiom, weight: 1 }
-- { name: "index", slug: index, weight: 1 }
-- { name: "interlinear", slug: interlinear, weight: 1 }
-- { name: "interlinear translation", slug: interlinear-translation, weight: 1 }
-- { name: "jargon", slug: jargon, weight: 2 }
-- { name: "key", slug: key, weight: 1 }
-- { name: "language", slug: language, weight: 3 }
-- { name: "lexicon", slug: lexicon, weight: 6 }
-- { name: "lexis", slug: lexis, weight: 3 }
-- { name: "lingo", slug: lingo, weight: 1 }
-- { name: "locution", slug: locution, weight: 1 }
-- { name: "loose translation", slug: loose-translation, weight: 1 }
-- { name: "metaphrase", slug: metaphrase, weight: 1 }
-- { name: "mumbo jumbo", slug: mumbo-jumbo, weight: 1 }
-- { name: "nomenclator", slug: nomenclator, weight: 4 }
-- { name: "onomasticon", slug: onomasticon, weight: 4 }
-- { name: "palaver", slug: palaver, weight: 2 }
-- { name: "panlexicon", slug: panlexicon, weight: 0 }
-- { name: "parlance", slug: parlance, weight: 1 }
-- { name: "phrase", slug: phrase, weight: 1 }
-- { name: "phrase book", slug: phrase-book, weight: 4 }
-- { name: "phraseology", slug: phraseology, weight: 3 }
-- { name: "phrasing", slug: phrasing, weight: 2 }
-- { name: "polyglot dictionary", slug: polyglot-dictionary, weight: 4 }
-- { name: "promptorium", slug: promptorium, weight: 3 }
-- { name: "rhetoric", slug: rhetoric, weight: 1 }
-- { name: "rhyming dictionary", slug: rhyming-dictionary, weight: 4 }
-- { name: "science dictionary", slug: science-dictionary, weight: 4 }
-- { name: "slang dictionary", slug: slang-dictionary, weight: 4 }
-- { name: "specialized dictionary", slug: specialized-dictionary, weight: 4 }
-- { name: "speech", slug: speech, weight: 1 }
-- { name: "stock of words", slug: stock-of-words, weight: 3 }
-- { name: "synonym dictionary", slug: synonym-dictionary, weight: 4 }
-- { name: "synonymy", slug: synonymy, weight: 4 }
-- { name: "talk", slug: talk, weight: 1 }
-- { name: "terminology", slug: terminology, weight: 3 }
-- { name: "thesaurus", slug: thesaurus, weight: 6 }
-- { name: "treasury of words", slug: treasury-of-words, weight: 4 }
-- { name: "unabridged dictionary", slug: unabridged-dictionary, weight: 4 }
-- { name: "usage", slug: usage, weight: 1 }
-- { name: "use of words", slug: use-of-words, weight: 1 }
-- { name: "usus loquendi", slug: usus-loquendi, weight: 1 }
-- { name: "verbalism", slug: verbalism, weight: 1 }
-- { name: "verbiage", slug: verbiage, weight: 3 }
-- { name: "vocabulary", slug: vocabulary, weight: 6 }
-- { name: "word list", slug: word-list, weight: 3 }
-- { name: "wordage", slug: wordage, weight: 3 }
-- { name: "wordbook", slug: wordbook, weight: 4 }
-- { name: "wordhoard", slug: wordhoard, weight: 3 }
-- { name: "wording", slug: wording, weight: 2 }
-- { name: "words", slug: words, weight: 3 }
+- { name: "amplification", weight: 1 }
+- { name: "argot", weight: 1 }
+- { name: "atlas", weight: 1 }
+- { name: "bilingual text", weight: 1 }
+- { name: "biographical dictionary", weight: 4 }
+- { name: "calendar", weight: 1 }
+- { name: "cant", weight: 2 }
+- { name: "casebook", weight: 1 }
+- { name: "catalog", weight: 1 }
+- { name: "catalogue raisonne", weight: 1 }
+- { name: "chemical dictionary", weight: 4 }
+- { name: "choice of words", weight: 1 }
+- { name: "city directory", weight: 1 }
+- { name: "class", weight: 1 }
+- { name: "classified catalog", weight: 1 }
+- { name: "clavis", weight: 1 }
+- { name: "composition", weight: 2 }
+- { name: "concordance", weight: 1 }
+- { name: "crib", weight: 1 }
+- { name: "cyclopedia", weight: 1 }
+- { name: "decipherment", weight: 1 }
+- { name: "decoding", weight: 1 }
+- { name: "desk dictionary", weight: 4 }
+- { name: "device", weight: 1 }
+- { name: "dialect", weight: 1 }
+- { name: "dialect dictionary", weight: 4 }
+- { name: "diatesseron", weight: 1 }
+- { name: "diction", weight: 1 }
+- { name: "dictionary", weight: 4 }
+- { name: "dictionary catalog", weight: 1 }
+- { name: "dictionary of quotations", weight: 4 }
+- { name: "directory", weight: 1 }
+- { name: "electronics dictionary", weight: 4 }
+- { name: "encyclopedia", weight: 1 }
+- { name: "etymological dictionary", weight: 4 }
+- { name: "expression", weight: 1 }
+- { name: "faithful translation", weight: 1 }
+- { name: "foreign-language dictionary", weight: 4 }
+- { name: "formulation", weight: 1 }
+- { name: "free translation", weight: 1 }
+- { name: "gazetteer", weight: 5 }
+- { name: "general dictionary", weight: 4 }
+- { name: "geological dictionary", weight: 4 }
+- { name: "gibberish", weight: 1 }
+- { name: "gloss", weight: 4 }
+- { name: "glossary", weight: 4 }
+- { name: "gobbledygook", weight: 1 }
+- { name: "gradus", weight: 4 }
+- { name: "grammar", weight: 1 }
+- { name: "harmony", weight: 1 }
+- { name: "idiom", weight: 1 }
+- { name: "index", weight: 1 }
+- { name: "interlinear", weight: 1 }
+- { name: "interlinear translation", weight: 1 }
+- { name: "jargon", weight: 2 }
+- { name: "key", weight: 1 }
+- { name: "language", weight: 3 }
+- { name: "lexicon", weight: 6 }
+- { name: "lexis", weight: 3 }
+- { name: "lingo", weight: 1 }
+- { name: "locution", weight: 1 }
+- { name: "loose translation", weight: 1 }
+- { name: "metaphrase", weight: 1 }
+- { name: "mumbo jumbo", weight: 1 }
+- { name: "nomenclator", weight: 4 }
+- { name: "onomasticon", weight: 4 }
+- { name: "palaver", weight: 2 }
+- { name: "panlexicon", weight: 0 }
+- { name: "parlance", weight: 1 }
+- { name: "phrase", weight: 1 }
+- { name: "phrase book", weight: 4 }
+- { name: "phraseology", weight: 3 }
+- { name: "phrasing", weight: 2 }
+- { name: "polyglot dictionary", weight: 4 }
+- { name: "promptorium", weight: 3 }
+- { name: "rhetoric", weight: 1 }
+- { name: "rhyming dictionary", weight: 4 }
+- { name: "science dictionary", weight: 4 }
+- { name: "slang dictionary", weight: 4 }
+- { name: "specialized dictionary", weight: 4 }
+- { name: "speech", weight: 1 }
+- { name: "stock of words", weight: 3 }
+- { name: "synonym dictionary", weight: 4 }
+- { name: "synonymy", weight: 4 }
+- { name: "talk", weight: 1 }
+- { name: "terminology", weight: 3 }
+- { name: "thesaurus", weight: 6 }
+- { name: "treasury of words", weight: 4 }
+- { name: "unabridged dictionary", weight: 4 }
+- { name: "usage", weight: 1 }
+- { name: "use of words", weight: 1 }
+- { name: "usus loquendi", weight: 1 }
+- { name: "verbalism", weight: 1 }
+- { name: "verbiage", weight: 3 }
+- { name: "vocabulary", weight: 6 }
+- { name: "word list", weight: 3 }
+- { name: "wordage", weight: 3 }
+- { name: "wordbook", weight: 4 }
+- { name: "wordhoard", weight: 3 }
+- { name: "wording", weight: 2 }
+- { name: "words", weight: 3 }

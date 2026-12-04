@@ -4,7 +4,7 @@ class SitemapsController < ApplicationController
   WORDS_PER_SITEMAP = 40_000
 
   def self.word_sitemap_count
-    (WordPages.slugs.size.to_f / WORDS_PER_SITEMAP).ceil
+    (Thesaurus.page_slugs.size.to_f / WORDS_PER_SITEMAP).ceil
   end
 
   def robots
@@ -20,7 +20,7 @@ class SitemapsController < ApplicationController
   end
 
   def words
-    slugs = WordPages.slugs.each_slice(WORDS_PER_SITEMAP).to_a[params[:number].to_i - 1]
+    slugs = Thesaurus.page_slugs.each_slice(WORDS_PER_SITEMAP).to_a[params[:number].to_i - 1]
     raise ActionController::RoutingError, "No word sitemap #{params[:number]}" unless slugs
 
     @paths = slugs.map { |slug| word_path(slug, trailing_slash: true) }

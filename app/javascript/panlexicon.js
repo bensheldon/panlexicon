@@ -1,8 +1,8 @@
 // Panlexicon search core.
 //
-// Shared by the browser (search.js) and the static site build
-// (scripts/word_pages.js, which pre-renders a page for every common word).
-// Keep it free of DOM and Node APIs so both can load it.
+// Runs ?q= searches in the browser (search.js). app/models/thesaurus.rb is a
+// Ruby port used to build the static word pages; keep the two in step
+// (spec/models/thesaurus_spec.rb compares their results).
 
 const MAX_RESULTS = 100;
 const NUM_WEIGHTS = 6;
@@ -119,6 +119,17 @@ export function queryUrl(index, words, baseUrl) {
   return `${baseUrl}/?q=${query}`;
 }
 
+// Case-insensitive, then by code point: simple enough to match exactly in
+// Ruby (Thesaurus), unlike localeCompare.
+function compareNames(a, b) {
+  const x = a.toLowerCase();
+  const y = b.toLowerCase();
+  if (x !== y) {
+    return x < y ? -1 : 1;
+  }
+  return a < b ? -1 : (a > b ? 1 : 0);
+}
+
 function assignWeights(results) {
   const counts = results.map(function (result) {
     return result.count;
@@ -190,7 +201,7 @@ export function search(index, names, baseUrl) {
   assignWeights(results);
 
   results.sort(function (a, b) {
-    return a.word.name.localeCompare(b.word.name);
+    return compareNames(a.word.name, b.word.name);
   });
 
   // Each word links to its own page, so crawlers only ever see word pages.

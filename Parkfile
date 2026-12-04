@@ -26,7 +26,7 @@ Parklife.application.routes do
   # Word pages and their sitemaps are listed rather than crawled; parsing
   # ~60k pages for links would only find the same pages again.
   (1..SitemapsController.word_sitemap_count).each { |number| get "/sitemap-words-#{number}.xml" }
-  WordPages.slugs.each { |slug| get "/words/#{slug}" }
+  Thesaurus.page_slugs.each { |slug| get "/words/#{slug}" }
 end
 
 Rails.application.load_tasks

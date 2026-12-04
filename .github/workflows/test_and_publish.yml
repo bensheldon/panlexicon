@@ -36,7 +36,6 @@ jobs:
         with:
           name: screenshots
           path: tmp/capybara/
-      # Reuses the word pages rendered for the tests (tmp/word_pages).
       - name: Build website
         run: bin/parklife build
       - name: Check website build

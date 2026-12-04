@@ -28,8 +28,6 @@ RSpec.describe "Word pages" do
   end
 
   it "only has pages for words in enough groups" do
-    expect(WordPages.include?("artifice")).to be true
-    expect(WordPages.include?("abacist")).to be false
     get "/words/abacist/"
     expect(response).to have_http_status(:not_found)
   end

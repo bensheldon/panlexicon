@@ -1,4 +1,3 @@
-<%# Rendered at build time by app/javascript/panlexicon.js; see WordPages. %>
 <div id="search-results">
-  <%= @word_page.html.html_safe %>
+  <%= render SearchResultsComponent.from_search(@search_result) %>
 </div>
