@@ -10766,50 +10766,57 @@ ul.search-results a.active {
 ul.search-results a.active:hover {
   color: #5100ff;
 }
-ul.search-results li.word {
+ul.search-results li {
   display: inline;
   margin: 0;
   padding: 0;
   text-indent: 0;
   text-decoration: none;
 }
-ul.search-results li.word.weight-6 {
+ul.search-results li.w6 {
   font-size: 1.5em;
   line-height: 1.30769;
   font-weight: bold;
   color: #555555;
 }
-ul.search-results li.word.weight-5 {
+ul.search-results li.w5 {
   font-size: 1.5em;
   line-height: 1.30769;
   color: #555555;
 }
-ul.search-results li.word.weight-4 {
+ul.search-results li.w4 {
   font-size: 1.22222em;
   line-height: 1.54545;
   font-weight: bold;
   color: #444444;
 }
-ul.search-results li.word.weight-3 {
+ul.search-results li.w3 {
   font-size: 1.22222em;
   line-height: 1.54545;
   color: #555555;
 }
-ul.search-results li.word.weight-2 {
+ul.search-results li.w2 {
   font-size: 1em;
   font-weight: bold;
   color: #444444;
 }
-ul.search-results li.word.weight-1 {
+ul.search-results li.w1 {
   font-size: 1em;
   color: #444444;
 }
-ul.search-results li.word.word-panlexicon {
+ul.search-results li.word-panlexicon {
   color: #ff006f;
   font-size: 1.5em;
   font-weight: bold;
   line-height: 1.30769;
   font-style: italic;
+}
+
+.search-title {
+  font-size: 1rem;
+  font-weight: normal;
+  color: #6c757d;
+  margin: 0.5rem 0 1rem;
 }
 
 .container {
