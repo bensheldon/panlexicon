@@ -7,14 +7,30 @@ RSpec.describe 'Searching', js: true do
     fill_in 'q', with: "artifice"
     find('#search').native.send_keys(:return)
 
+    expect(page).to have_current_path '/words/artifice/'
     expect(page).to have_link 'artifice', class: 'active'
 
     click_on 'chicanery'
+    expect(page).to have_current_path '/?q=artifice,chicanery'
     expect(page).to have_link 'chicanery', class: 'active'
     expect(page).to have_link 'ruse', class: ''
 
     click_on 'chicanery'
+    expect(page).to have_current_path '/words/artifice/'
     expect(page).to have_link 'chicanery', class: ''
+  end
+
+  it 'finds a word by any of its variants' do
+    visit "/?q=Mumbo-Jumbo"
+    expect(page).to have_current_path '/words/mumbo-jumbo/'
+  end
+
+  it 'renders searches for words without a static page' do
+    visit "/?q=abacist"
+
+    expect(page).to have_link 'abacist', class: 'active'
+    expect(page).to have_current_path '/?q=abacist'
+    expect(page).to have_title 'abacist: synonyms and related words | Panlexicon'
   end
 
   it 'returns a message when no results are found' do
