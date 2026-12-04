@@ -11,7 +11,7 @@
     "port": 3036
   },
   "test": {
-    "autoBuild": true,
+    "autoBuild": false,
     "publicOutputDir": "assets/vite-test",
     "port": 3037
   }

@@ -7,8 +7,11 @@ require "capybara/cuprite"
 require "view_component/test_helpers"
 require "capybara/rspec"
 
+Rails.root.glob("spec/support/**/*.rb").each { |file| require file }
+
 Capybara.register_driver(:cuprite) do |app|
-  Capybara::Cuprite::Driver.new(app, window_size: [1200, 800], inspector: ENV.fetch("INSPECTOR", nil))
+  Capybara::Cuprite::Driver.new(app, window_size: [1200, 800], js_errors: true, process_timeout: 30,
+                                           inspector: ENV.fetch("INSPECTOR", nil))
 end
 
 RSpec.configure do |config|
@@ -23,6 +26,7 @@ RSpec.configure do |config|
   config.filter_rails_from_backtrace!
 
   config.before(:each, type: :system) { driven_by :cuprite }
+  config.define_derived_metadata(file_path: %r{/spec/build/}) { |metadata| metadata[:type] = :feature }
 
   config.include ViewComponent::TestHelpers, type: :component
   config.include Capybara::RSpecMatchers, type: :component

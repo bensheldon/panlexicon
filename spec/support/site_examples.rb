@@ -1,6 +1,10 @@
 # frozen_string_literal: true
 
-RSpec.describe "Searching" do
+# What a visitor sees in a browser. These run twice: against the Rails app
+# (spec/system/site_spec.rb) and against the static site Parklife built from it
+# (spec/build/site_spec.rb), so CI checks the same behavior in dev and in
+# what's published.
+RSpec.shared_examples "the Panlexicon site" do
   it "can add and remove terms to the search" do
     visit "/"
 
@@ -58,5 +62,29 @@ RSpec.describe "Searching" do
     find_by_id("search").native.send_keys(:return)
 
     expect(page).to have_text "No shared meaning found."
+  end
+
+  it "renders word pages that work without JavaScript" do
+    visit "/words/artifice/"
+
+    expect(page).to have_title "artifice: synonyms and related words | Panlexicon"
+    expect(page).to have_css "h1", text: "artifice: synonyms and related words"
+    expect(page).to have_link "chicanery", href: "/words/chicanery/"
+    expect(page).to have_no_css 'a[href*="?q="]'
+    expect(page).to have_css 'link[rel="canonical"][href="https://panlexicon.com/words/artifice/"]', visible: :hidden
+  end
+
+  it "links the homepage cloud to word pages" do
+    visit "/"
+    click_on "thesaurus"
+
+    expect(page).to have_current_path "/words/thesaurus/"
+    expect(page).to have_link "thesaurus", class: "active"
+  end
+
+  it "has an about page" do
+    visit "/about/"
+    expect(page).to have_css "h1", text: "About Panlexicon"
+    expect(page).to have_css "img[src='/assets/images/ben.jpg']"
   end
 end

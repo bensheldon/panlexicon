@@ -40,6 +40,8 @@ jobs:
         run: bin/parklife build
       - name: Check website build
         run: bin/check-build
+      - name: Run browser tests against the build
+        run: bin/rspec --tag build --format documentation
       - name: Publish
         if: github.ref == 'refs/heads/main'
         uses: peaceiris/actions-gh-pages@v4

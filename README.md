@@ -15,10 +15,13 @@ It's a Rails app that is published as a static site with [Parklife](https://gith
 ```sh
 bin/setup              # install gems and npm packages, render word pages
 bin/dev                # http://localhost:3000
-bin/rspec              # tests
+bin/rspec              # tests against the Rails app
 bin/lint               # RuboCop, Herb and ERB Lint
 bin/parklife build     # build the static site into ./build
 bin/check-build        # sanity check ./build
+bin/rspec --tag build  # browser tests against ./build
 ```
 
-Pushes to `main` are tested, built and published to the `gh-pages` branch by `.github/workflows/test_and_publish.yml`.
+In development nothing is pre-built: Rails renders every page, including the word pages, on request.
+
+The browser tests in `spec/support/site_examples.rb` run against both the Rails app and the static build, so CI checks that the published site behaves like the one you develop against. Pushes to `main` are tested, built and published to the `gh-pages` branch by `.github/workflows/test_and_publish.yml`.
