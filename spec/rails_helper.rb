@@ -9,10 +9,10 @@ require "capybara/rspec"
 
 Rails.root.glob("spec/support/**/*.rb").each { |file| require file }
 
-Capybara.register_driver(:cuprite) do |app|
-  Capybara::Cuprite::Driver.new(app, window_size: [1200, 800], js_errors: true, process_timeout: 30,
-                                     inspector: ENV.fetch("INSPECTOR", nil))
-end
+# CI runners can be slow to start Chrome.
+CUPRITE_OPTIONS = { window_size: [1200, 800], js_errors: true, timeout: 10, process_timeout: 30,
+                    inspector: ENV.fetch("INSPECTOR", nil) }.freeze
+Capybara.register_driver(:cuprite) { |app| Capybara::Cuprite::Driver.new(app, **CUPRITE_OPTIONS) }
 
 RSpec.configure do |config|
   config.expect_with(:rspec) { |c| c.include_chain_clauses_in_custom_matcher_descriptions = true }
@@ -25,7 +25,7 @@ RSpec.configure do |config|
   config.infer_spec_type_from_file_location!
   config.filter_rails_from_backtrace!
 
-  config.before(:each, type: :system) { driven_by :cuprite }
+  config.before(:each, type: :system) { driven_by :cuprite, options: CUPRITE_OPTIONS }
   config.define_derived_metadata(file_path: %r{/spec/build/}) { |metadata| metadata[:type] = :feature }
 
   config.include ViewComponent::TestHelpers, type: :component
