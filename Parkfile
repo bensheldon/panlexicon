@@ -1,0 +1,49 @@
+# frozen_string_literal: true
+
+ENV["RAILS_ENV"] = "production"
+ENV["RACK_ENV"] = "production"
+ENV["RAILS_LOG_LEVEL"] ||= "warn"
+
+require "parklife/rails"
+require_relative "config/environment"
+
+Parklife.application.config.on_404 = :error
+# /about -> about/index.html, /words/<slug> -> words/<slug>/index.html (as Jekyll did)
+Parklife.application.config.nested_index = true
+Parklife.application.config.base = ENV.fetch("PARKLIFE_BASE", Rails.configuration.x.site_url)
+
+Parklife.application.routes do
+  root
+  get "/about"
+  get "/search"
+  get "/404.html"
+
+  get "/robots.txt"
+  get "/sitemap.xml"
+  get "/sitemap-pages.xml"
+  get "/word_pages.json"
+
+  # Word pages and their sitemaps are listed rather than crawled; parsing
+  # ~60k pages for links would only find the same pages again.
+  (1..SitemapsController.word_sitemap_count).each { |number| get "/sitemap-words-#{number}.xml" }
+  WordPages.slugs.each { |slug| get "/words/#{slug}" }
+end
+
+Rails.application.load_tasks
+require "parklife/application"
+Parklife::Application.prepend(Module.new do
+  def build
+    start = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    # Builds the Vite bundle into public/assets/vite.
+    Rake::Task["assets:precompile"].invoke
+
+    super
+
+    # Copy static files (favicon, images, thesaurus data, compiled assets, etc.)
+    FileUtils.cp_r(Rails.public_path.children, Rails.root.join("build"))
+    FileUtils.cp(Rails.root.join("CNAME"), Rails.root.join("build/CNAME"))
+
+    pages_built = crawler.visited.size
+    puts "✅ Parklife built #{pages_built} pages in #{(Process.clock_gettime(Process::CLOCK_MONOTONIC) - start).round(1)} seconds"
+  end
+end)

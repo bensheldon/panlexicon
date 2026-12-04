@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <%= render SeoTagsComponent.new(**seo) %>
+    <link rel="icon" href="/favicon.ico">
+    <%= vite_client_tag %>
+    <%= vite_stylesheet_tag "application.scss" %>
+    <%= vite_javascript_tag "application" %>
+  </head>
+  <body data-word-pages-min-groups="<%= Rails.configuration.x.word_pages_min_groups %>">
+    <div class="wrap-body">
+      <%= render "layouts/navbar" %>
+      <main class="container container-body">
+        <%= yield %>
+      </main>
+    </div>
+    <div class="wrap-footer">
+      <%= render "layouts/footer" %>
+    </div>
+    <%= vite_legacy_javascript_tag "application" %>
+  </body>
+</html>

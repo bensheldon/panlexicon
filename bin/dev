@@ -1,0 +1,3 @@
+#!/usr/bin/env sh
+# Vite builds assets on demand (autoBuild); run `bin/vite dev` alongside for hot reloading.
+exec bin/rails server "$@"
