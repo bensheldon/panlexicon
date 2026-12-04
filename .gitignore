@@ -1,6 +1,9 @@
-_site
-.sass-cache
-.jekyll-cache
-.jekyll-metadata
 /vendor
 mthesaur.txt
+.bundle
+.DS_Store
+tmp/
+log/
+/build/
+node_modules/
+public/assets/vite*

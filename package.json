@@ -1,0 +1,16 @@
+{
+  "name": "panlexicon",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@vitejs/plugin-legacy": "^8.2.4",
+    "sass-embedded": "^1.93.0",
+    "terser": "^5.51.4",
+    "vite": "^8.4.0",
+    "vite-plugin-ruby": "^5.2.6"
+  },
+  "dependencies": {
+    "@popperjs/core": "^2.11.8",
+    "bootstrap": "^5.3.9"
+  }
+}

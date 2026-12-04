@@ -1,0 +1,16 @@
+<title><%= title %></title>
+<meta name="description" content="<%= description %>">
+<% if noindex? %>
+  <meta name="robots" content="noindex">
+<% end %>
+<link rel="canonical" href="<%= canonical_url %>">
+<meta property="og:site_name" content="Panlexicon">
+<meta property="og:type" content="website">
+<meta property="og:title" content="<%= title %>">
+<meta property="og:description" content="<%= description %>">
+<meta property="og:url" content="<%= canonical_url %>">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@panlexicon">
+<% if website_schema %>
+  <%= tag.script(website_schema.to_json.html_safe, type: "application/ld+json") %>
+<% end %>

@@ -1,0 +1,36 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Checks the Parklife output in ./build: the main pages exist, there are enough
+# word pages, every /assets/ file referenced by a sample of pages exists, and
+# the site fits within GitHub Pages' 1 GB limit.
+require "pathname"
+
+build = Pathname.new(File.expand_path("../build", __dir__))
+abort "No build directory; run bin/parklife build first" unless build.directory?
+
+errors = []
+%w[
+  index.html about/index.html search/index.html 404.html CNAME favicon.ico robots.txt
+  sitemap.xml sitemap-pages.xml sitemap-words-1.xml word_pages.json words.json groups.json
+  words/artifice/index.html
+].each do |path|
+  errors << "Missing #{path}" unless build.join(path).file?
+end
+
+word_pages = build.glob("words/*/index.html")
+errors << "Only #{word_pages.size} word pages built" if word_pages.size < 50_000
+
+pages = build.glob("*.html") + build.glob("*/index.html") + word_pages.first(100)
+assets = pages.flat_map { |page| page.read.scan(%r{"(/assets/[^"?#]+)"}).flatten }.uniq
+errors << "No asset references found" if assets.none? { |asset| asset.start_with?("/assets/vite/") }
+assets.each { |asset| errors << "Missing asset #{asset}" unless build.join(asset.delete_prefix("/")).file? }
+
+size = build.glob("**/*").sum { |f| f.file? ? f.size : 0 }
+errors << "Build is #{size / 1_000_000} MB, over GitHub Pages' 1 GB limit" if size > 1_000_000_000
+
+if errors.any?
+  warn errors.join("\n")
+  exit 1
+end
+puts "Build OK: #{word_pages.size} word pages, #{assets.size} assets referenced, #{size / 1_000_000} MB"

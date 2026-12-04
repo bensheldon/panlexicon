@@ -1,0 +1,16 @@
+<% if @title %>
+  <h1 class="search-title"><%= @title %></h1>
+<% end %>
+<ul class="search-results">
+  <% @words.each do |word| %>
+    <li class="<%= word.css_class %>">
+      <% if word.href && word.active %>
+        <a href="<%= word.href %>" class="active"><%= word.name %></a>
+      <% elsif word.href %>
+        <a href="<%= word.href %>"><%= word.name %></a>
+      <% else %>
+        <%= word.name %>
+      <% end %>
+    </li>
+  <% end %>
+</ul>

@@ -9,29 +9,44 @@ jobs:
   test_and_publish:
     name: Test and Publish
     runs-on: ubuntu-latest
+    env:
+      CI: true
+      RUBYOPT: "--enable=yjit"
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
-
       - name: "Ruby: Install Ruby"
         uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
-
-      - name: Run RSpec
-        env:
-          JEKYLL_SKIP_BUILD: false
-        run: bundle exec rspec --format documentation
-
-      - name: Jekyll rebuild
-        run: bundle exec jekyll build --trace --profile
-
+      - name: "Node: Setup"
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.node-version'
+          cache: 'npm'
+      - name: "Node: Install dependencies"
+        run: npm ci
+      - name: Lint
+        run: bin/lint --nofix
+      - name: Run tests
+        run: bin/rspec --format documentation
+      - name: Archive system spec screenshots
+        uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: screenshots
+          path: tmp/capybara/
+      - name: Build website
+        run: bin/parklife build
+      - name: Check website build
+        run: bin/check-build
+      - name: Run browser tests against the build
+        run: bin/rspec --tag build --format documentation
       - name: Publish
         if: github.ref == 'refs/heads/main'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./_site
+          publish_dir: ./build
           publish_branch: gh-pages
           enable_jekyll: false
-

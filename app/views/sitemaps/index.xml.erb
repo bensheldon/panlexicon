@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap><loc><%= Rails.configuration.x.site_url %><%= pages_sitemap_path %></loc></sitemap>
+<% @word_sitemap_numbers.each do |number| %>
+  <sitemap><loc><%= Rails.configuration.x.site_url %><%= words_sitemap_path(number) %></loc></sitemap>
+<% end %>
+</sitemapindex>
