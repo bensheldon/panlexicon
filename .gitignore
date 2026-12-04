@@ -4,6 +4,6 @@ mthesaur.txt
 .DS_Store
 tmp/
 log/
-build/
+/build/
 node_modules/
 public/assets/vite*
